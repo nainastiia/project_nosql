@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookShelf — Електронна бібліотека</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-page="catalog">
+
+<header class="header">
+    <div class="container nav">
+        <a href="/" class="logo">BookShelf</a>
+        <nav>
+            <a href="/">Каталог</a>
+            <a href="/admin">Адміністратор</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>Відкрий світ книг разом з BookShelf</h1>
+        <p>Твоя електронна бібліотека для пошуку та перегляду книг</p>
+    </div>
+</section>
+
+<main class="container main-content">
+
+    <h2>Каталог книг</h2>
+
+    <div class="filters">
+        <input type="text" id="searchInput"
+               placeholder="Пошук за назвою або автором...">
+
+        <select id="genreFilter">
+            <option value="">Усі жанри</option>
+            <option value="Фентезі">Фентезі</option>
+            <option value="Роман">Роман</option>
+            <option value="Детектив">Детектив</option>
+            <option value="Наукова література">Наукова література</option>
+            <option value="Фантастика">Фантастика</option>
+            <option value="Класика">Класика</option>
+        </select>
+
+        <input type="number" id="yearFilter"
+               placeholder="Рік видання">
+
+        <select id="sortFilter">
+            <option value="title">За назвою</option>
+            <option value="year_asc">Від старих до нових</option>
+            <option value="year_desc">Від нових до старих</option>
+        </select>
+
+        <button class="btn" onclick="loadBooks()">Знайти</button>
+        <button class="btn btn-light" onclick="resetFilters()">Скинути</button>
+    </div>
+
+    <div id="booksList" class="books-grid">
+        <p>Завантаження книг...</p>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>BookShelf © 2026 | Електронна бібліотека</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

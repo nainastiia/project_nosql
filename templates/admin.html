@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookShelf — Панель адміністратора</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-page="admin">
+
+<header class="header">
+    <div class="container nav">
+        <a href="/" class="logo">BookShelf</a>
+        <nav>
+            <a href="/">Каталог</a>
+            <a href="/admin">Адміністратор</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container admin-content">
+
+    <div class="admin-heading">
+        <div>
+            <h1>Панель адміністратора</h1>
+            <p>Управління бібліотечним фондом</p>
+        </div>
+    </div>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <h3>Усього книг</h3>
+            <p id="totalBooks">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Авторів</h3>
+            <p id="totalAuthors">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Жанрів</h3>
+            <p id="totalGenres">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Доступних книг</h3>
+            <p id="availableBooks">0</p>
+        </div>
+    </section>
+
+    <section class="admin-panel">
+
+        <h2 id="formTitle">Додати нову книгу</h2>
+
+        <form id="bookForm">
+
+            <input type="hidden" id="bookId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="title">Назва книги</label>
+                    <input type="text" id="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="author">Автор</label>
+                    <input type="text" id="author" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="genre">Жанр</label>
+                    <select id="genre" required>
+                        <option value="">Оберіть жанр</option>
+                        <option value="Фентезі">Фентезі</option>
+                        <option value="Роман">Роман</option>
+                        <option value="Детектив">Детектив</option>
+                        <option value="Наукова література">Наукова література</option>
+                        <option value="Фантастика">Фантастика</option>
+                        <option value="Класика">Класика</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="year">Рік видання</label>
+                    <input type="number" id="year" min="1" max="2100" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Опис книги</label>
+                    <textarea id="description" rows="3"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="cover">Посилання на обкладинку</label>
+                    <input type="url" id="cover" placeholder="https://...">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>
+                        <input type="checkbox" id="available" checked>
+                        Книга доступна
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="btn">Зберегти книгу</button>
+                <button type="button" class="btn btn-light"
+                        id="cancelEdit" onclick="resetForm()">
+                    Очистити форму
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <section class="admin-panel">
+        <h2>Список книг</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Назва</th>
+                        <th>Автор</th>
+                        <th>Жанр</th>
+                        <th>Рік</th>
+                        <th>Доступність</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+
+                <tbody id="adminBooksList">
+                    <tr>
+                        <td colspan="6">Завантаження...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>BookShelf © 2026 | Панель адміністратора</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
